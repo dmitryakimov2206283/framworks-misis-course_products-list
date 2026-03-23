@@ -9,15 +9,27 @@ function ProductList({ products }) {
                     <span style={{ width: "70px" }}>ID</span>
                     <span style={{ width: "160px" }}>Title</span>
                     <span style={{ width: "100px" }}>Price</span>
-                    <span>In stock</span>
+                    <span style={{ width: "100px" }}>In stock</span>
+                    <span style={{ width: "100px" }}>Rating</span>
                     <span>Buy</span>
                 </div>
                 <hr style={{ width: "100%" }}/>
                 {
-                    products.map(it =>
+                    products?.length === 0
+                    ? "Нет продуктов 🥲"
+                    : products.map(it =>
                         <ProductCard key={it.id} product={it} />
                     )
                 }
+                <hr style={{ width: "100%" }}/>
+                <div style={{ display: "flex", flexDirection: "column", gap: "12px", textAlign: "right" }}>
+                    <p>
+                        <strong>Всего:</strong> { products.length }
+                    </p>
+                    <p>
+                        <strong>В наличии:</strong> { products.filter(v => v.inStock).length }
+                    </p>
+                </div>
             </div>
         </>
     )

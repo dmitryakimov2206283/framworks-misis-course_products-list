@@ -12,13 +12,25 @@ function ProductCard({ product, onClick }) {
                     { item.id }
                 </p>
                 <p style={{ width: "160px" }}>
-                    { item.title }
+                    { item.price > 1000 
+                        ? `⭐ ${item.title}`
+                        : item.title }
                 </p>
                 <p style={{ width: "100px" }}>
                     { item.price }
+                    {
+                       typeof item.price != "string"
+                        ? " USD"
+                        : ""
+                    }
                 </p>
-                <p>
+                <p style={{ width: "100px" }}>
                     { item.inStock === true ? "✅" : (item.boughtEmoji ?? "❌")}
+                </p>
+                <p style={{ width: "100px" }}>
+                    {  item.rating > 4 
+                        ? <strong style={{ color: "gold" }}>{item.rating}</strong>
+                        : item.rating }
                 </p>
                 <button disabled={ item.cantBeBought === true } 
                         className={ item.cantBeBought === true ? "heart-cursor" : "" }
